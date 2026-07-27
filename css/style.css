@@ -170,9 +170,14 @@ a.topbar__item:hover { color: var(--cream); }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  background:
+  background-color: var(--bg);
+  background-image:
     radial-gradient(900px 420px at 50% -8%, rgba(201, 164, 92, 0.14), transparent 60%),
-    linear-gradient(180deg, #1B0F09 0%, var(--bg) 34%, var(--bg-2) 100%);
+    linear-gradient(180deg, rgba(27, 15, 9, 0.9) 0%, rgba(36, 22, 16, 0.88) 45%, rgba(46, 28, 19, 0.93) 100%),
+    url("../img/hero-bg.jpg");
+  background-size: auto, auto, cover;
+  background-position: center top, center, center 30%;
+  background-repeat: no-repeat;
   overflow: hidden;
 }
 .hero__lights {
@@ -197,8 +202,8 @@ a.topbar__item:hover { color: var(--cream); }
   border: 1px solid var(--line);
   border-radius: 22px;
   background:
-    radial-gradient(closest-side, rgba(62, 39, 25, 0.55), rgba(54, 33, 23, 0.25)),
-    rgba(27, 15, 9, 0.35);
+    radial-gradient(closest-side, rgba(62, 39, 25, 0.6), rgba(40, 24, 16, 0.35)),
+    rgba(27, 15, 9, 0.82);
   box-shadow: inset 0 0 0 5px rgba(36, 22, 16, 0.9), inset 0 0 0 6px var(--line-soft), var(--shadow);
 }
 .hero__screw {
@@ -286,13 +291,16 @@ a.topbar__item:hover { color: var(--cream); }
 .about__art-frame {
   position: relative; text-align: center;
   border: 1px solid var(--line); border-radius: 20px;
-  padding: clamp(36px, 5vw, 56px) 26px;
+  padding: clamp(16px, 2.5vw, 24px);
   background:
     radial-gradient(closest-side, rgba(62, 39, 25, 0.5), transparent),
     var(--panel);
   box-shadow: inset 0 0 0 5px var(--bg-2), inset 0 0 0 6px var(--line-soft);
 }
-.about__art-frame svg { width: clamp(130px, 16vw, 180px); height: auto; color: var(--gold); opacity: 0.85; }
+.about__art-photo {
+  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: 12px; display: block;
+}
 .about__art-script {
   margin-top: 18px; font-family: var(--ff-script);
   font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.3; color: var(--gold-2);
@@ -318,7 +326,7 @@ a.topbar__item:hover { color: var(--cream); }
     var(--bg);
 }
 .menu__cards {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
   margin-bottom: clamp(44px, 6vw, 70px);
 }
 .menu-card {
@@ -403,8 +411,13 @@ a.topbar__item:hover { color: var(--cream); }
   background:
     radial-gradient(closest-side, #F3E7D0, #EFE0C4);
   border-radius: 14px; margin-bottom: 18px; overflow: hidden;
+  aspect-ratio: 4 / 3;
 }
-.bs-card__art svg { width: 100%; height: auto; display: block; }
+.bs-card__art img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s ease;
+}
+.bs-card:hover .bs-card__art img { transform: scale(1.05); }
 .bs-card h3 { font-family: var(--ff-serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); }
 .bs-card p { font-size: 0.92rem; color: var(--ink-soft); margin: 6px 0 16px; }
 .bs-card__foot {
@@ -447,6 +460,25 @@ a.topbar__item:hover { color: var(--cream); }
   margin-top: auto; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em; color: var(--gold-2);
 }
 .review-card figcaption span { font-weight: 400; color: var(--muted); }
+
+/* ---------- Gallery ---------- */
+.gallery {
+  background:
+    radial-gradient(700px 380px at 88% 0%, rgba(201, 164, 92, 0.05), transparent 60%),
+    var(--bg);
+}
+.gallery__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gallery__item {
+  margin: 0; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--line-soft); aspect-ratio: 3 / 4;
+  transition: border-color 0.25s ease;
+}
+.gallery__item:hover { border-color: var(--line); }
+.gallery__item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.5s ease;
+}
+.gallery__item:hover img { transform: scale(1.06); }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--bg-2); }
@@ -562,7 +594,7 @@ a.topbar__item:hover { color: var(--cream); }
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .hero__decor { display: none; }
-  .menu__cards, .bs__grid, .reviews__grid { grid-template-columns: repeat(2, 1fr); }
+  .menu__cards, .bs__grid, .reviews__grid, .gallery__grid { grid-template-columns: repeat(2, 1fr); }
   .why__grid { grid-template-columns: repeat(2, 1fr); }
 }
 
