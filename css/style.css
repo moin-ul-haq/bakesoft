@@ -49,6 +49,7 @@ body {
   overflow-x: hidden;
 }
 img, svg { display: inline-block; vertical-align: middle; }
+img { max-width: 100%; height: auto; }
 a { color: var(--gold-2); text-decoration: none; transition: color 0.2s ease; }
 a:hover { color: var(--cream); }
 ul { list-style: none; }
